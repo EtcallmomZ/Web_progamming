@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+
+       
+        @font-face {
+            font-family: myWebFont;
+            font-style: NORMAL_OR_ITALIC; 
+            font-weight: NUMERIC_WEIGHT_VALUE;
+            src: url(Mali-Regular.ttf);
+        }
+
+        body {
+            font-family: myWebFont;
+            font-size: 20px;
+        }
+
+
+        .error-msg
+        {
+            color: red;
+            font-size: 16px;
+        }
+
+
+       
+
+
+    </style>
+</head>
+<body style="background-color: blanchedalmond;">
+
+    <form id="myForm">
+    <div id = container>
+        <label for='FirstName'>ชื่อ:</label>
+        <input type="text" id="FirstName" name="FirstName" />
+        <span id = "username-err" class="error-msg"></span>
+    </div>
+    <div>
+        <label for='LastName'>นามสกุล:</label>
+        <input type="text" id="LastName" name="LastName" />
+    </div>
+    <div>
+        <label for='Address'>ที่อยู่:</label>
+        <textarea cols="20" rows="3" id="Address" name="Address"></textarea>
+    </div>
+    <div>
+        <label for='Province'>จังหวัด:</label>
+        <select id="Province" name="Province">
+            <option value="00" selected="selected">[เลือกจังหวัด]</option>
+            <option value="01">กรุงเทพมหานคร</option>
+            <option value="02">กระบี่</option>
+            <option value="03">กาญจนบุรี</option>
+            <option value="04">กำแพงเพชร</option>
+            <option value="05">ขอนแก่น</option>
+            <option value="06">จันทบุรี</option>
+            <option value="07">ฉะเชิงเทรา</option>
+            <option value="08">ชลบุรี</option>
+        </select>
+        <span id = Province class="error-msg"></span>
+    </div>
+    <button type = submit>ส่งข้อมูล</button>
+</form>
+
+
+<script src="validator.js"></script>
+
+    
+</body>
+</html>
+

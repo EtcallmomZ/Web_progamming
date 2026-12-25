@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+
+    <style>
+        img{
+            width: 250px;
+        }
+    </style>
+</head>
+<body>
+    
+</body>
+
+<body> 
+
+    <img id="image1" src="https://webdev.it.kmitl.ac.th/labdocs/lab-images/lab3/md1.png" > 
+    <img id="image2" src="https://webdev.it.kmitl.ac.th/labdocs/lab-images/lab3/md2.png" > <br> 
+    <button id="myButton" onclick="changeimg();">Change</button>
+    
+</body>
+
+</html>
+<h1>Moo Deng's Daily Activities</h1>
+<p id="listact">Hello Moodeng</p>
+<p id = "disp"></p>
+
+
+
+
+
+<script>
+
+    /* KEY : Value */
+
+    let person = {
+    name: "Alan",
+    age: 35,
+    hobby: "painting",
+    salary : 15000        
+    };
+
+
+
+    let text1 = "Name :" +  person.name + '<br>Age :' + person.age + 
+    "<br> Hobby : " + person.hobby + "<br> Salary :" + person.salary;
+
+
+
+
+
+
+let acts = ["Wakes up for a bath and waits for Mom to eat breakfast.",
+            "Walks around, showing off before heading to the water for a nap.",
+            "Takes a nap in the water.",
+            "Might get up for a stroll or a nap on land.",
+            "Naps on land.",
+            "Naps in the water again.",
+            "Mom gets out of the water for dinner while Moo Deng naps.",
+            "Mom eats grass while Moo Deng waits, occasionally running a bit, followed by a long nap until evening.",
+            "Plays with Mom in the water.",
+            "Drinks milk and playfully disturbs Mom.",
+            "Sleeps soundly for hours."];
+    
+    // แสดงผลเป็น list
+/*     <ul>
+        <li>xxxxx</li>
+        <li> </li>
+        <li> </li>
+        
+        </ul> */
+
+        let text = "<ol Type = 'A' >";
+
+        acts.forEach(function(item) {
+            text += "<li>" + item + "</li>"
+
+        }); //'{}' is expected
+
+        text += "</ol>";
+
+        let listact = document.getElementById("listact");
+
+        listact.innerHTML = text;
+
+        document.getElementById("disp").innerHTML = text1;
+
+
+
+    // ตัวอย่าง function 
+    function changeimg() {
+         document.getElementById('image1').src = "https://webdev.it.kmitl.ac.th/labdocs/lab-images/lab3/md2.png";
+         document.getElementById('image2').src = "https://webdev.it.kmitl.ac.th/labdocs/lab-images/lab3/md1.png";
+    }
+
+    // Handling a click event
+    /**
+    const myBtnAddEvent = document.getElementById('myButton');
+    myBtnAddEvent.addEventListener('click', function() {
+        alert('Button clicked using addEventListener!');
+    });
+    **/ 
+    
+
+</script>
+
+
