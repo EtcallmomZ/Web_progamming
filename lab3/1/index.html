@@ -8,10 +8,16 @@
     <link rel="stylesheet" href="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/css/bootstrap.min.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
     <script src="https://maxcdn.bootstrapcdn.com/bootstrap/3.4.1/js/bootstrap.min.js"></script>
-     
-    
-    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Arimo:ital,wght@0,400..700;1,400..700&family=Google+Sans+Code:ital,wght,MONO@0,300..800,1;1,300..800,1&family=Google+Sans:ital,opsz,wght@0,17..18,400..700;1,17..18,400..700&family=Noto+Sans:ital,wght@0,100..900;1,100..900&family=Roboto+Condensed:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+
+
+
     <style>
+        
         .form-control {
             width: 90%;
         }
@@ -26,9 +32,10 @@
 
             display: flex;
             flex-direction: row;
-           
+
 
         }
+
         .container3 {
             display: flex;
             flex-direction: column;
@@ -43,18 +50,17 @@
             width: 650px;
         }
 
-        .error-style{
+        .error-style {
             color: red;
             opacity: 70%;
 
 
         }
 
-
-
-
-
-
+        body{
+             font-family: "Google Sans Code", monospace;
+        }
+        
     </style>
 </head>
 
@@ -66,112 +72,121 @@
             <div>
                 <div>
                     <label for="">ชื่อสินค้า</label>
-                    <input class="form-control" type="text" placeholder="เช่น ThinkPad X1 Carbon Gen 12" id="TagName" onblur="checkProductName()">
-                    <span id = "name-error" class="error-style"></span>
+                    <input class="form-control" type="text" placeholder="เช่น ThinkPad X1 Carbon Gen 12" id="TagName"
+                        onblur="checkProductName()">
+                    <span id="name-error" class="error-style"></span>
                 </div>
-                
-            <br>
 
-            <div class="container2">
-                <div class="container3">
-                    <label for="">รหัสสินค้า (SKU / รุ่น)</label>
-                    <input class="form-control" type="text" placeholder="เช่น PC-2026-001" id="CodeName" onblur="checkProductCode()">
-                    <span id = "code-error" class="error-style"></span>
+                <br>
+
+                <div class="container2">
+                    <div class="container3">
+                        <label for="">รหัสสินค้า (SKU / รุ่น)</label>
+                        <input class="form-control" type="text" placeholder="เช่น PC-2026-001" id="CodeName"
+                            onblur="checkProductCode()">
+                        <span id="code-error" class="error-style"></span>
+                    </div>
+                    <br>
+                    <div class="container3">
+                        <label for="">ยี่ห้อ (ฺBrand)</label>
+                        <input class="form-control" type="text" placeholder="เช่น Lenovo, Dell, Apple" id="BrandName"
+                            onblur="checkBrandName()">
+                        <span id="brand-error" class="error-style"></span>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="container2">
+                    <div class="container3">
+                        <div class="form-group">
+                            <label for="seller">Select list:</label>
+                            <select class="form-control" id="Seller" onblur="checkOption()">
+                                <option selected="selected" value="00">-- เลือกหมวดหมู่ --</option>
+                                <option value="01">โน้ตบุ๊ก (Laptop)</option>
+                                <option value="02">คอมพิวเตอร์ตั้งโต๊ะ (Desktop PC)</option>
+                                <option value="03">เวิร์กสเตชัน (Workstation)</option>
+                                <option value="04">ออลอินวัน (All-in-One)</option>
+                                <option value="05">มินิพีซี (Mini PC)</option>
+                            </select>
+                            <span id="option-error" class="error-style"></span>
+                        </div>
+                    </div>
+
+                    <div class="container3">
+                        <label for="">หน่วยประมลผล (ฺCPU)</label>
+                        <input class="form-control" type="text" placeholder="เช่น Intel Core Ultra 7 155H" id="checkCPU"
+                            onblur="checkCpu()">
+                        <span id="cpu-error" class="error-style"></span>
+                    </div>
+                </div>
+
+                <br>
+
+                <div class="container2">
+                    <div class="container3">
+                        <label for="">หน่วยความจำ(RAM - GB)</label>
+                        <input class="form-control" type="text" placeholder="เช่น 16" id="checkRAM" onblur="checkRam()">
+                        <span id="ram-error" class="error-style"></span>
+                    </div>
+                    <div class="container3">
+                        <label for="">พื้นที่จัดเก็บข้อมูล (ฺStorage - GB)</label>
+                        <input class="form-control" type="text" placeholder="เช่น 512" id="checkstorage"
+                            onblur="checkStorage()">
+                        <span id="storage-error" class="error-style"></span>
+                    </div>
                 </div>
                 <br>
-                <div class="container3">
-                    <label for="">ยี่ห้อ (ฺBrand)</label>
-                    <input class="form-control" type="text" placeholder="เช่น Lenovo, Dell, Apple" id = "BrandName" onblur="checkBrandName()">
-                    <span id = "brand-error" class="error-style"></span>
-                </div>
-            </div>
 
-            <br>
+                <div class="container2">
+                    <div class="container3">
+                        <label for="">การ์ดจอ (GPU)</label>
+                        <input class="form-control" type="text" placeholder="เช่น RTX 4060 หรือ Integrated"
+                            id="checkGPU" onblur="checkGpu()">
+                        <span id=gpu-error class="error-style"></span>
+                    </div>
 
-            <div class="container2">
-                <div class="container3">
-                    <div class="form-group">
-                        <label for="seller">Select list:</label>
-                        <select class="form-control" id="Seller" onblur="checkOption()">
-                            <option selected="selected" value = "00">-- เลือกหมวดหมู่ --</option>
-                            <option value="01">โน้ตบุ๊ก (Laptop)</option>
-                            <option value="02">คอมพิวเตอร์ตั้งโต๊ะ (Desktop PC)</option>
-                            <option value="03">เวิร์กสเตชัน (Workstation)</option>
-                            <option value="04">ออลอินวัน (All-in-One)</option>
-                            <option value="05">มินิพีซี (Mini PC)</option>
-                        </select>
-                        <span id = "option-error" class="error-style"></span>
+                    <div class="container3">
+                        <label for="">ราคา (บาท)</label>
+                        <input class="form-control" type="text" placeholder="เช่น 45900.00" id="checkprice"
+                            onblur="checkPrice()">
+                        <span id="price-error" class="error-style"></span>
                     </div>
                 </div>
 
-                <div class="container3">
-                    <label for="">หน่วยประมลผล (ฺCPU)</label>
-                    <input class="form-control" type="text" placeholder="เช่น Intel Core Ultra 7 155H" id = "checkCPU" onblur="checkCpu()">
-                    <span id = "cpu-error" class="error-style"></span>
-                </div>
-            </div>
+                <br>
 
-            <br>
-
-            <div class="container2">
-                <div class="container3">
-                    <label for="">หน่วยความจำ(RAM - GB)</label>
-                    <input class="form-control" type="text" placeholder="เช่น 16" id = "checkRAM" onblur="checkRam()">
-                    <span id="ram-error" class="error-style"></span>
-                </div>
-                <div class="container3">
-                    <label for="">พื้นที่จัดเก็บข้อมูล (ฺStorage - GB)</label>
-                    <input class="form-control" type="text" placeholder="เช่น 512" id="checkstorage" onblur="checkStorage()">
-                    <span id="storage-error" class="error-style"></span>
-                </div>
-            </div>
-            <br>
-
-            <div class="container2">
-                <div class="container3">
-                    <label for="">การ์ดจอ (GPU)</label>
-                    <input class="form-control" type="text" placeholder="เช่น RTX 4060 หรือ Integrated" id = "checkGPU" onblur="checkGpu()">
-                    <span id = gpu-error class="error-style"></span>
+                <div class="container2">
+                    <div class="container3">
+                        <label for="">จำนวนสินค้าในคลัง</label>
+                        <input class="form-control" type="text" placeholder="เช่น 25" id="summary" onblur="checkSum()">
+                        <span id="sum-error" class="error-style"></span>
+                    </div>
+                    <div class="container3"></div>
                 </div>
 
+                <br>
+
                 <div class="container3">
-                    <label for="">ราคา (บาท)</label>
-                    <input class="form-control" type="text" placeholder="เช่น 45900.00" id = "checkprice" onblur="checkPrice()">
-                    <span id = "price-error" class="error-style"></span>
+                    <label for="">รายละเอียดสินค้า</label>
+                    <textarea class="form-control" rows="5"
+                        placeholder="สรุปคุณสมบัติเด่น พอร์ตเชื่อมต่อ หน้าจอ และวัสดุตัวเครื่อง..." id=textarea
+                        onblur="checkComment()"></textarea>
+                    <span id="comment-error" class="error-style"></span>
                 </div>
-            </div>
-            
-            <br>
-            
-            <div class="container2">
-                <div class="container3">
-                    <label for="">จำนวนสินค้าในคลัง</label>
-                    <input class="form-control" type="text" placeholder="เช่น 25" id = "summary" onblur="checkSum()">
-                    <span id = "sum-error" class="error-style"></span>
-                </div>
-                <div class="container3"></div>
-            </div>
-            
-            <br>
-            
-            <div class="container3">
-                <label for="">รายละเอียดสินค้า</label>
-                <textarea class="form-control" rows="5"
-                placeholder="สรุปคุณสมบัติเด่น พอร์ตเชื่อมต่อ หน้าจอ และวัสดุตัวเครื่อง..." id=textarea onblur="checkComment()"></textarea>
-                <span id = "comment-error" class="error-style"></span>
-            </div>
-            <br>
-            <div class="container2">
-                <button type="button" class="btn btn-primary" style="width: 400px; margin-right: 40px;"><b>บันทึกข้อมูล</button>
-                    
+                <br>
+                <div class="container2">
+                    <button type="button" class="btn btn-primary"
+                        style="width: 400px; margin-right: 40px;"><b>บันทึกข้อมูล</button>
+
                     <button type="button" class="btn" style="width: 200px;"><b>ล้างข้อมูล</button>
-                    </div>
                 </div>
-            </form>
-            <br>
-        </div>
-        <!-- js ของฉัน -->
-         <script src="script.js"></script>
-    </body>
+            </div>
+        </form>
+        <br>
+    </div>
+    <!-- js ของฉัน -->
+    <script src="script.js"></script>
+</body>
 
 </html>
